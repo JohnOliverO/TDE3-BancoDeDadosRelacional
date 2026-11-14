@@ -1,0 +1,41 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Aplicativo_TDE_BancoDeDadosRelacional_John_Oliver.Views.ProdutosPage"
+             Title="ProdutosPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Entry Placeholder="Nome do Produto" Text="{Binding NomeProduto}" MaxLength="50" />
+            <Entry Placeholder="Tipo / Categoria" Text="{Binding Tipo}" MaxLength="50" />
+            <Entry Placeholder="Preço" Text="{Binding PrecoTexto}" Keyboard="Numeric" />
+            <Entry Placeholder="Quantidade em Estoque" Text="{Binding EstoqueTexto}" Keyboard="Numeric" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Salvar" Command="{Binding SalvarCommand}" />
+                <Button Text="Limpar" Command="{Binding LimparFormularioCommand}" BackgroundColor="Gray" />
+            </HorizontalStackLayout>
+
+            <CollectionView ItemsSource="{Binding Produtos}" Margin="0,15,0,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,5" Padding="10">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding NomeProduto}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Tipo, StringFormat='Tipo: {0}'}" FontSize="12" />
+                                    <Label Text="{Binding Preco, StringFormat='Preço: {0:C}'}" FontSize="12" />
+                                    <Label Text="{Binding QtdEstoque, StringFormat='Estoque: {0}'}" FontSize="12" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Editar"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditarCommand}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Grid.Column="2" Text="Excluir" BackgroundColor="IndianRed"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ExcluirCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

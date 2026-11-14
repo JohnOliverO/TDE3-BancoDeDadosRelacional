@@ -1,0 +1,71 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Aplicativo_TDE_BancoDeDadosRelacional_John_Oliver.Views.ComprasPage"
+             Title="ComprasPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Picker Title="Selecione o Cliente"
+                    ItemsSource="{Binding Clientes}"
+                    ItemDisplayBinding="{Binding Nome}"
+                    SelectedItem="{Binding ClienteSelecionado}" />
+
+            <DatePicker Date="{Binding DataCompra}" />
+
+            <Grid ColumnDefinitions="2*,1*,Auto" ColumnSpacing="8">
+                <Picker Title="Produto"
+                        ItemsSource="{Binding Produtos}"
+                        ItemDisplayBinding="{Binding NomeProduto}"
+                        SelectedItem="{Binding ProdutoSelecionado}" />
+                <Entry Grid.Column="1" Placeholder="Qtd" Text="{Binding QuantidadeTexto}" Keyboard="Numeric" />
+                <Button Grid.Column="2" Text="+ Item" Command="{Binding AdicionarItemCommand}" />
+            </Grid>
+
+            <Label Text="Itens da Compra:" FontAttributes="Bold" />
+            <CollectionView ItemsSource="{Binding ItensCarrinho}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,Auto,Auto" Padding="5">
+                            <Label Text="{Binding Produto.NomeProduto}" />
+                            <Label Grid.Column="1" Text="{Binding ValorParcial, StringFormat='{0:C}'}" Margin="0,0,10,0" />
+                            <Button Grid.Column="2" Text="X" BackgroundColor="IndianRed"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoverItemCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="{Binding ValorTotal, StringFormat='Total da Compra: {0:C}'}" FontSize="18" FontAttributes="Bold" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Salvar Compra" Command="{Binding FinalizarCompraCommand}" />
+                <Button Text="Nova Compra" Command="{Binding LimparCompraCommand}" BackgroundColor="Gray" />
+            </HorizontalStackLayout>
+
+            <BoxView HeightRequest="1" Color="LightGray" Margin="0,10" />
+            <Label Text="Histórico de Compras" FontAttributes="Bold" FontSize="16" />
+
+            <CollectionView ItemsSource="{Binding HistoricoCompras}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,5" Padding="10">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Cliente.Nome, StringFormat='Cliente: {0}'}" FontAttributes="Bold" />
+                                    <Label Text="{Binding DataCompra, StringFormat='Data: {0:dd/MM/yyyy}'}" FontSize="12" />
+                                    <Label Text="{Binding ValorTotal, StringFormat='Total: {0:C}'}" FontSize="12" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Editar"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditarCompraCommand}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Grid.Column="2" Text="Excluir" BackgroundColor="IndianRed"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ExcluirCompraCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

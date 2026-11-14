@@ -1,0 +1,39 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Aplicativo_TDE_BancoDeDadosRelacional_John_Oliver.Views.ClientesPage"
+             Title="ClientesPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Entry Placeholder="Nome do Cliente" Text="{Binding Nome}" MaxLength="50" />
+            <Entry Placeholder="RG (somente números)" Text="{Binding Rg}" Keyboard="Numeric" MaxLength="11" />
+            <Entry Placeholder="Telefone" Text="{Binding Telefone}" Keyboard="Telephone" MaxLength="14" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Salvar" Command="{Binding SalvarCommand}" />
+                <Button Text="Limpar" Command="{Binding LimparFormularioCommand}" BackgroundColor="Gray" />
+            </HorizontalStackLayout>
+
+            <CollectionView ItemsSource="{Binding Clientes}" Margin="0,15,0,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,5" Padding="10">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Nome}" FontAttributes="Bold" />
+                                    <Label Text="{Binding RG, StringFormat='RG: {0}'}" FontSize="12" />
+                                    <Label Text="{Binding Telefone, StringFormat='Tel: {0}'}" FontSize="12" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Editar"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditarCommand}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Grid.Column="2" Text="Excluir" BackgroundColor="IndianRed"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ExcluirCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
